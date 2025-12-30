@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>STE̷EZ̷IST — THE GATE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at center, #111 0%, #000 70%);
+  color: #eaeaea;
+  overflow: hidden;
+}
+
+section {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+/* INTRO */
+#intro {
+  text-align: center;
+}
+
+#intro h1 {
+  font-weight: 300;
+  letter-spacing: 3px;
+  font-size: 20px;
+  opacity: 0;
+  animation: fadeIn 3s forwards;
+}
+
+#intro p {
+  margin-top: 20px;
+  font-size: 12px;
+  opacity: 0.4;
+}
+
+/* HOLD BUTTON */
+#hold {
+  margin: 60px auto 0;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 1px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+#hold span {
+  font-size: 11px;
+  letter-spacing: 3px;
+  opacity: 0.6;
+}
+
+#progress {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+/* GLITCH */
+.glitch {
+  font-size: 26px;
+  letter-spacing: 6px;
+  animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+  0% { text-shadow: 2px 0 red; }
+  25% { text-shadow: -2px 0 cyan; }
+  50% { text-shadow: 2px 0 magenta; }
+  75% { text-shadow: -2px 0 lime; }
+  100% { text-shadow: none; }
+}
+
+/* LETTER */
+#message {
+  display: none;
+  overflow-y: auto;
+}
+
+.letter {
+  max-width: 760px;
+  line-height: 1.9;
+  font-weight: 300;
+  font-size: 15px;
+}
+
+.letter p {
+  margin-bottom: 22px;
+}
+
+.signature {
+  margin-top: 40px;
+  opacity: 0.6;
+}
+
+/* END */
+#end {
+  display: none;
+  text-align: center;
+}
+
+#end h2 {
+  letter-spacing: 6px;
+  font-weight: 400;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<section id="intro">
+  <div>
+    <h1>THIS SPACE IS NOT FOR EVERYONE</h1>
+    <p>only those who stayed will understand</p>
+
+    <div id="hold">
+      <span>HOLD TO ENTER</span>
+      <div id="progress"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GLITCH -->
+<section id="gate" style="display:none;">
+  <div class="glitch">GATE UNLOCKED</div>
+</section>
+
+<!-- LETTER -->
+<section id="message">
+  <div class="letter">
+
+    <p>for steezist,</p>
+
+    <p>
+      thank you for choosing to be here.
+      thank you for joining, for staying, and for sharing your time with us.
+      something that’s honestly priceless.
+    </p>
+
+    <p>
+      thank you for every conversation, every random story,
+      every late reply, every laugh that showed up when someone needed it most.
+      thank you for opening up, for listening,
+      for sharing not just thoughts but feelings, memories,
+      and pieces of yourselves.
+    </p>
+
+    <p>
+      you’ve become a reason for smiles on days that felt heavy.
+      a reason to laugh when things felt a little too quiet.
+      a place where support didn’t need to be explained.
+      it was just there.
+    </p>
+
+    <p>
+      this space wouldn’t feel the same without each of you.
+      the warmth, the chaos, the comfort, the understanding.
+      it all exists because you chose to show up for one another.
+    </p>
+
+    <p>
+      i hope you know that even the smallest presence matters.
+      even the quiet ones, even the ones who think they don’t do much,
+      you do. being here is already enough.
+    </p>
+
+    <p>
+      may this place continue to be somewhere you feel safe, seen,
+      and appreciated. a place where you can rest, grow,
+      and be yourself without pretending.
+      and wherever life takes you next,
+      i hope you carry the same kindness and support you’ve given here.
+    </p>
+
+    <p>
+      thank you for being part of steezist.
+      thank you for the time, the trust, and the togetherness.
+      and thank you, simply, for being you.
+    </p>
+
+    <p>always rooting for you.</p>
+
+    <p class="signature">
+      written by Renoir Vörtigern
+    </p>
+
+  </div>
+</section>
+
+<!-- END -->
+<section id="end">
+  <div>
+    <h2>HAPPY NEW YEAR</h2>
+    <p style="margin-top:20px; opacity:.5;">— STEEZIST</p>
+  </div>
+</section>
+
+<script>
+let holding = false;
+let progress = 0;
+let interval;
+
+const hold = document.getElementById("hold");
+const progressCircle = document.getElementById("progress");
+
+hold.addEventListener("mousedown", startHold);
+hold.addEventListener("touchstart", startHold);
+
+hold.addEventListener("mouseup", stopHold);
+hold.addEventListener("mouseleave", stopHold);
+hold.addEventListener("touchend", stopHold);
+
+function startHold() {
+  holding = true;
+  interval = setInterval(() => {
+    if (holding) {
+      progress += 1;
+      progressCircle.style.border =
+        `2px solid rgba(255,255,255,${progress/100})`;
+      if (progress >= 100) unlock();
+    }
+  }, 30);
+}
+
+function stopHold() {
+  holding = false;
+  clearInterval(interval);
+  progress = 0;
+  progressCircle.style.border = "2px solid transparent";
+}
+
+function unlock() {
+  clearInterval(interval);
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("gate").style.display = "flex";
+
+  setTimeout(() => {
+    document.getElementById("gate").style.display = "none";
+    document.getElementById("message").style.display = "flex";
+  }, 1500);
+
+  setTimeout(() => {
+    document.getElementById("end").style.display = "flex";
+  }, 8000);
+}
+</script>
+
+</body>
+</html>
